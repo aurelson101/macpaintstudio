@@ -167,9 +167,16 @@ public struct BrushRenderer {
             let space = (color.colorSpace?.model == .rgb ? color.colorSpace : nil) ?? CGColorSpace(name: CGColorSpace.sRGB)!
             let rgbColor = color.converted(to: space, intent: .defaultIntent, options: nil) ?? color
             let comps = rgbColor.components ?? [0, 0, 0, 1]
-            let rgb = comps.count >= 3 ? Array(comps[0..<3]) : [comps[0], comps[0], comps[0]]
+            let rgb: [CGFloat] = comps.count >= 3 ? Array(comps[0..<3]) : [comps[0], comps[0], comps[0]]
             let locs: [CGFloat] = [0, 0.75, 1]
-            let cols = [rgb + [0.35], rgb + [0.5], rgb + [0]].map { CGColor(colorSpace: space, components: $0)! } as CFArray
+            // Typed step by step: older compilers time out on the one-line version.
+            let alphas: [CGFloat] = [0.35, 0.5, 0]
+            var colors: [CGColor] = []
+            for a in alphas {
+                let parts: [CGFloat] = rgb + [a]
+                if let col = CGColor(colorSpace: space, components: parts) { colors.append(col) }
+            }
+            let cols = colors as CFArray
             if let g = CGGradient(colorsSpace: space, colors: cols, locations: locs) {
                 ctx.drawRadialGradient(g, startCenter: c, startRadius: 0, endCenter: c, endRadius: r, options: [])
             }
