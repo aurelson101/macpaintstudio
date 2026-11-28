@@ -71,7 +71,9 @@ Swift · AppKit · Core Graphics — hors ligne, sans compte, sans télémétrie
 
 ## Installation
 
-**Prérequis** : macOS 13 ou ultérieur, sur Apple Silicon ou Intel, et Xcode **ou** seulement les Command Line Tools (`xcode-select --install`).
+**Télécharger** : [dernière version](https://github.com/aurelson101/macpaintstudio/releases/latest) (fichier `.zip`, application universelle). L'app est signée localement, pas notarisée : au premier lancement, clic droit › Ouvrir.
+
+**Compiler soi-même** — prérequis : macOS 13 ou ultérieur, sur Apple Silicon ou Intel, et Xcode **ou** seulement les Command Line Tools (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/aurelson101/macpaintstudio.git
