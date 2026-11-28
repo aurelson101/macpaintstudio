@@ -10,6 +10,7 @@ Swift · AppKit · Core Graphics — hors ligne, sans compte, sans télémétrie
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)
 ![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universel-blue)
 ![Swift 5.9](https://img.shields.io/badge/Swift-5.9-orange?logo=swift)
+[![Dernière version](https://img.shields.io/github/v/release/aurelson101/macpaintstudio?label=version)](https://github.com/aurelson101/macpaintstudio/releases/latest)
 ![Licence MIT](https://img.shields.io/badge/licence-MIT-green)
 
 [English summary below](#english)
@@ -23,6 +24,7 @@ Swift · AppKit · Core Graphics — hors ligne, sans compte, sans télémétrie
 - [Fonctionnalités](#fonctionnalités)
 - [Captures d'écran](#captures-décran)
 - [Installation](#installation)
+- [Versions](#versions)
 - [Intelligence artificielle](#intelligence-artificielle)
 - [Formats](#formats)
 - [Raccourcis](#raccourcis)
@@ -71,9 +73,17 @@ Swift · AppKit · Core Graphics — hors ligne, sans compte, sans télémétrie
 
 ## Installation
 
-**Télécharger** : [dernière version](https://github.com/aurelson101/macpaintstudio/releases/latest) (fichier `.zip`, application universelle). L'app est signée localement, pas notarisée : au premier lancement, clic droit › Ouvrir.
+### Télécharger
 
-**Compiler soi-même** — prérequis : macOS 13 ou ultérieur, sur Apple Silicon ou Intel, et Xcode **ou** seulement les Command Line Tools (`xcode-select --install`).
+1. Ouvrez la [dernière version](https://github.com/aurelson101/macpaintstudio/releases/latest) et téléchargez `MacPaintStudio-X.Y.Z-macOS-universal.zip` (Apple Silicon et Intel, macOS 13 ou ultérieur).
+2. Décompressez-le et glissez **MacPaint Studio** dans le dossier Applications.
+3. Au premier lancement, faites **clic droit › Ouvrir** : l'app est signée localement mais pas notarisée par Apple.
+
+L'empreinte SHA-256 du fichier figure sur la page de chaque version.
+
+### Compiler soi-même
+
+Prérequis : macOS 13 ou ultérieur, sur Apple Silicon ou Intel, et Xcode **ou** seulement les Command Line Tools (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/aurelson101/macpaintstudio.git
@@ -83,8 +93,25 @@ open "dist/MacPaint Studio.app"
 ```
 
 - `ARCHS=arm64 scripts/build_app.sh` compile une seule architecture (plus rapide).
-- L'app est signée localement (ad hoc). Au premier lancement d'une copie téléchargée, macOS peut demander une confirmation : clic droit › Ouvrir.
 - Pour une distribution publique : signer avec un certificat Developer ID puis notariser (`xcrun notarytool`).
+
+## Versions
+
+Chaque version est publiée dans les [Releases](https://github.com/aurelson101/macpaintstudio/releases) avec l'application compilée et ses notes. La numérotation suit [SemVer](https://semver.org/lang/fr/) :
+
+| Changement | Exemple |
+|---|---|
+| Corrections uniquement | 1.0.0 → 1.0.1 |
+| Nouvelles fonctionnalités, compatibles | 1.0.0 → 1.1.0 |
+| Changement incompatible (par exemple le format des projets `.mpaint`) | 1.0.0 → 2.0.0 |
+
+Le numéro de version est défini à un seul endroit, `Sources/PaintCore/AppIdentity.swift`. Pour publier une version (mainteneur) :
+
+```sh
+scripts/release.sh 1.1.0 notes.md
+```
+
+Le script met à jour le numéro, lance les tests, compile l'app universelle, crée le zip et son empreinte SHA-256, ajoute le tag `v1.1.0`, pousse sur GitHub et publie la version. Il refuse de continuer si des modifications ne sont pas validées, si le tag existe déjà ou si un test échoue.
 
 ## Intelligence artificielle
 
@@ -181,6 +208,10 @@ Les contributions sont bienvenues : ouvrez une issue pour discuter d'un changeme
 - A ribbon that adapts to the window width, an optional macOS-style mode, French and English UI.
 - Optional AI, always on demand: Apple Intelligence (on device), Ollama, LM Studio, llama.cpp, Mistral, OpenAI, Anthropic Claude, Gemini, OpenRouter, Groq or any OpenAI-compatible server. API keys stay in the macOS Keychain, consent is asked before an image is sent online, and HTTPS is required for Internet servers.
 
+**Download**: grab the zip from the [latest release](https://github.com/aurelson101/macpaintstudio/releases/latest) (universal, macOS 13+), move the app to Applications and right-click › Open on first launch (ad-hoc signed, not notarized).
+
 **Build**: macOS 13+, Xcode or Command Line Tools, then `scripts/build_app.sh` and `open "dist/MacPaint Studio.app"`. Tests: `swift test`.
+
+**Releases** follow SemVer and are published with `scripts/release.sh X.Y.Z notes.md` (tests, universal build, zip + SHA-256, tag, GitHub release).
 
 Licensed under the [MIT License](LICENSE). Independent project, not affiliated with Microsoft or Apple.
