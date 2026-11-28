@@ -6,6 +6,7 @@
 
 Swift · AppKit · Core Graphics — hors ligne, sans compte, sans télémétrie, sans publicité.
 
+[![CI](https://github.com/aurelson101/macpaintstudio/actions/workflows/ci.yml/badge.svg)](https://github.com/aurelson101/macpaintstudio/actions/workflows/ci.yml)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)
 ![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universel-blue)
 ![Swift 5.9](https://img.shields.io/badge/Swift-5.9-orange?logo=swift)
