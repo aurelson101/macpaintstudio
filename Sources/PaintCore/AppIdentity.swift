@@ -5,7 +5,7 @@ import Foundation
 public enum AppIdentity {
     public static let name = "MacPaint Studio"
     public static let bundleIdentifier = "com.macpaintstudio.app"
-    public static let version = "1.0.0"
+    public static let version = "1.0.1"
     /// Native project format.
     public static let projectExtension = "mpaint"
     public static let projectUTI = "com.macpaintstudio.project"
