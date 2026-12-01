@@ -107,10 +107,13 @@ public enum ImageCodec {
     static func loadPDF(data: Data, dpi: Double = 150) throws -> Loaded {
         guard let provider = CGDataProvider(data: data as CFData), let doc = CGPDFDocument(provider),
               let page = doc.page(at: 1) else { throw CodecError.unreadable }
-        let box = page.getBoxRect(.cropBox)
+        let box = page.getBoxRect(.cropBox).intersection(page.getBoxRect(.mediaBox))
+        let swapsAxes = page.rotationAngle % 180 != 0
+        let pageRect = CGRect(x: 0, y: 0, width: swapsAxes ? box.height : box.width,
+                              height: swapsAxes ? box.width : box.height)
         let scale = dpi / 72
         // Malformed PDFs can declare NaN / astronomically large boxes: Int() would trap.
-        let fw = Double(box.width) * scale, fh = Double(box.height) * scale
+        let fw = Double(pageRect.width) * scale, fh = Double(pageRect.height) * scale
         guard fw.isFinite, fh.isFinite, fw >= 1, fh >= 1, fw <= Double(maxDimension), fh <= Double(maxDimension) else {
             throw fw.isFinite && fh.isFinite && fw >= 1 && fh >= 1 ? CodecError.tooLarge(Int(min(fw, 1e9)), Int(min(fh, 1e9))) : CodecError.unreadable
         }
@@ -119,9 +122,12 @@ public enum ImageCodec {
         guard w > 0, h > 0, let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
                                                 space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: RasterLayer.bitmapInfo)
         else { throw CodecError.unreadable }
-        ctx.setFillColor(CGColor(gray: 1, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: w, height: h))
-        ctx.scaleBy(x: scale, y: scale)
-        ctx.translateBy(x: -box.minX, y: -box.minY)
+        let target = CGRect(x: 0, y: 0, width: w, height: h)
+        ctx.setFillColor(CGColor(gray: 1, alpha: 1))
+        ctx.fill(target)
+        ctx.scaleBy(x: target.width / pageRect.width, y: target.height / pageRect.height)
+        ctx.concatenate(page.getDrawingTransform(.cropBox, rect: pageRect, rotate: 0, preserveAspectRatio: false))
+        ctx.clip(to: box)
         ctx.drawPDFPage(page)
         guard let img = ctx.makeImage() else { throw CodecError.unreadable }
         return Loaded(image: img, dpi: dpi, colorSpace: .sRGB, frameCount: doc.numberOfPages, typeIdentifier: UTType.pdf.identifier, properties: [:])

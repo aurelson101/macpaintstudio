@@ -75,9 +75,9 @@ Swift · AppKit · Core Graphics — hors ligne, sans compte, sans télémétrie
 
 ### Télécharger
 
-1. Ouvrez la [dernière version](https://github.com/aurelson101/macpaintstudio/releases/latest) et téléchargez `MacPaintStudio-X.Y.Z-macOS-universal.zip` (Apple Silicon et Intel, macOS 13 ou ultérieur).
-2. Décompressez-le et glissez **MacPaint Studio** dans le dossier Applications.
-3. Au premier lancement, faites **clic droit › Ouvrir** : l'app est signée localement mais pas notarisée par Apple.
+1. Ouvrez la [dernière version](https://github.com/aurelson101/macpaintstudio/releases/latest) et téléchargez `MacPaintStudio-X.Y.Z-macOS-universal.dmg` (Apple Silicon et Intel, macOS 13 ou ultérieur).
+2. Ouvrez le DMG et glissez **MacPaint Studio** dans le dossier Applications.
+3. Lancez l’application depuis Applications. Si macOS bloque le premier lancement de cette version signée ad hoc, consultez les [instructions d’Apple](https://support.apple.com/fr-fr/102445).
 
 L'empreinte SHA-256 du fichier figure sur la page de chaque version.
 
@@ -111,7 +111,7 @@ Le numéro de version est défini à un seul endroit, `Sources/PaintCore/AppIden
 scripts/release.sh 1.1.0 notes.md
 ```
 
-Le script met à jour le numéro, lance les tests, compile l'app universelle, crée le zip et son empreinte SHA-256, ajoute le tag `v1.1.0`, pousse sur GitHub et publie la version. Il refuse de continuer si des modifications ne sont pas validées, si le tag existe déjà ou si un test échoue.
+Le script met à jour le numéro, lance les tests, compile l'app universelle, crée le DMG et son empreinte SHA-256, ajoute le tag `v1.1.0`, pousse sur GitHub et publie la version. Il refuse de continuer si des modifications ne sont pas validées, si le tag existe déjà ou si un test échoue.
 
 ## Intelligence artificielle
 
@@ -208,10 +208,10 @@ Les contributions sont bienvenues : ouvrez une issue pour discuter d'un changeme
 - A ribbon that adapts to the window width, an optional macOS-style mode, French and English UI.
 - Optional AI, always on demand: Apple Intelligence (on device), Ollama, LM Studio, llama.cpp, Mistral, OpenAI, Anthropic Claude, Gemini, OpenRouter, Groq or any OpenAI-compatible server. API keys stay in the macOS Keychain, consent is asked before an image is sent online, and HTTPS is required for Internet servers.
 
-**Download**: grab the zip from the [latest release](https://github.com/aurelson101/macpaintstudio/releases/latest) (universal, macOS 13+), move the app to Applications and right-click › Open on first launch (ad-hoc signed, not notarized).
+**Download**: open the universal DMG from the [latest release](https://github.com/aurelson101/macpaintstudio/releases/latest) and drag the app into Applications (macOS 13+). If macOS blocks the first launch of this ad-hoc signed build, see [Apple’s instructions](https://support.apple.com/en-us/102445).
 
 **Build**: macOS 13+, Xcode or Command Line Tools, then `scripts/build_app.sh` and `open "dist/MacPaint Studio.app"`. Tests: `swift test`.
 
-**Releases** follow SemVer and are published with `scripts/release.sh X.Y.Z notes.md` (tests, universal build, zip + SHA-256, tag, GitHub release).
+**Releases** follow SemVer and are published with `scripts/release.sh X.Y.Z notes.md` (tests, universal build, DMG + SHA-256, tag, GitHub release).
 
 Licensed under the [MIT License](LICENSE). Independent project, not affiliated with Microsoft or Apple.

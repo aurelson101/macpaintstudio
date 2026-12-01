@@ -193,6 +193,31 @@ import UniformTypeIdentifiers
         }
     }
 
+    @Test func pdfImportHonorsCropAndRotation() throws {
+        let paint = "0 0 0 rg 10 5 36 36 re f"
+        let objects = [
+            "<< /Type /Catalog /Pages 2 0 R >>",
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 160 100] /CropBox [10 5 154 77] /Rotate 90 /Contents 4 0 R >>",
+            "<< /Length \(paint.utf8.count) >>\nstream\n\(paint)\nendstream",
+        ]
+        var pdf = "%PDF-1.4\n"
+        var offsets: [Int] = []
+        for (index, object) in objects.enumerated() {
+            offsets.append(pdf.utf8.count)
+            pdf += "\(index + 1) 0 obj\n\(object)\nendobj\n"
+        }
+        let xref = pdf.utf8.count
+        pdf += "xref\n0 5\n0000000000 65535 f \n"
+        for offset in offsets { pdf += String(format: "%010d 00000 n \n", offset) }
+        pdf += "trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n\(xref)\n%%EOF\n"
+
+        let canvas = ImageCodec.canvas(from: try ImageCodec.load(data: Data(pdf.utf8)))
+        #expect(canvas.width == 150 && canvas.height == 300)
+        #expect(canvas.activeLayer.color(x: 20, y: 20) == .black)
+        #expect(canvas.activeLayer.color(x: 20, y: 200) == .white)
+    }
+
     @Test func projectRoundTrip() throws {
         let c = Canvas(width: 6, height: 4)
         let l = LayerOps.add(c, name: "Haut")

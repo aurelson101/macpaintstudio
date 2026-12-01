@@ -27,7 +27,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 BINS=()
 for arch in ${=ARCHS}; do
   echo "▸ Building $arch…"
-  swift build -c release --triple "$arch-apple-macosx13.0" "${SWIFT_FLAGS[@]}" 2>&1 | grep -E "error|warning: unre|Compiling MacPaint|Build" || true
+  swift build -c release --triple "$arch-apple-macosx13.0" "${SWIFT_FLAGS[@]}"
   BINDIR=$(swift build -c release --triple "$arch-apple-macosx13.0" "${SWIFT_FLAGS[@]}" --show-bin-path)
   [[ -f "$BINDIR/$EXE" ]] || { echo "Build failed for $arch"; exit 1; }
   mkdir -p "$ROOT/.build/universal/$arch"
